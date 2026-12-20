@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mea-boost"
+version = "1.0.0"
+description = "Agent-ready ML workflow for PEMFC membrane electrode assemblies: feature screening, decision rules, performance prediction and online optimization"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas>=2", "scikit-learn>=1.8",
+  "xgboost", "lightgbm", "catboost", "mlxtend>=0.23.2", "scikit-opt",
+]
+
+[project.optional-dependencies]
+torch = ["torch"]
+all = ["mea-boost[torch]"]
+
+[project.scripts]
+mea-boost = "mea_boost.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mea_boost"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "mea_boost/data"
